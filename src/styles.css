@@ -91,3 +91,11 @@
 :root[data-theme="dark"] .badge-off{background:#29352d;color:#aab8ae}
 :root[data-theme="dark"] .qr-placeholder{border-color:#34483a;color:#a0aea4}
 @media(max-width:760px){.v2-shortcuts{grid-template-columns:1fr}.admin-panel{padding:15px}.flag-row{align-items:flex-start}.badge-off{font-size:8px}}
+
+.cloud-login-btn{display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.10);color:inherit;border-radius:20px;padding:8px 11px;font-size:10px;font-weight:700;max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloud-panel{display:grid;gap:12px;max-width:780px;margin:12px 0;padding:16px}
+.cloud-panel>div:first-child b{display:flex;align-items:center;gap:7px;font-size:13px}
+.cloud-panel small{display:block;color:#87958b;font-size:10px;margin-top:5px}
+.cloud-panel button:disabled{opacity:.5;cursor:not-allowed}
+:root[data-theme="dark"] .cloud-login-btn{border-color:#40564a;background:#21372c;color:#d9f0df}
+@media(max-width:760px){.cloud-login-btn{padding:7px 9px;font-size:9px;max-width:105px}.top-actions{gap:7px}}
