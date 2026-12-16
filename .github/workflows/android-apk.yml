@@ -79,13 +79,36 @@ jobs:
           gradle.write_text(source)
           print("Android version:", package['version'], "build:", os.environ['GITHUB_RUN_NUMBER'])
           PY
-      - name: Build debug APK
+      - name: Generate branded Android launcher icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p android/app/src/main/res/drawable-nodpi android/app/src/main/res/mipmap-anydpi-v26
+          rsvg-convert -w 432 -h 432 public/icon.svg -o android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            mkdir -p android/app/src/main/res/mipmap-$1
+            rsvg-convert -w $2 -h $2 public/icon.svg -o android/app/src/main/res/mipmap-$1/ic_launcher.png
+            cp android/app/src/main/res/mipmap-$1/ic_launcher.png android/app/src/main/res/mipmap-$1/ic_launcher_round.png
+          done
+          cat > android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
+          <resources><color name="ic_launcher_background">#176b45</color></resources>
+          EOF
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_launcher_background"/>
+            <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+      - name: Build and rename APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk "app/build/outputs/apk/debug/UtangTracker-v2.0.1-build${GITHUB_RUN_NUMBER}.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: UtangTracker-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: UtangTracker-v2.0.1-Android
+          path: android/app/build/outputs/apk/debug/UtangTracker-v2.0.1-build*.apk
           retention-days: 14
