@@ -42,3 +42,36 @@
 :root[data-theme="dark"] .theme-toggle{background:#111b15;border-color:#34483a;color:#e5eee8}
 :root[data-theme="dark"] .toggle-track{background:#32734b}
 :root[data-theme="dark"] .toggle-track i{transform:translateX(14px)}
+
+
+/* Refined teal app bar inspired by the supplied Phone Master reference */
+.topbar{
+  background:linear-gradient(112deg,#183d3e 0%,#21494a 54%,#18383b 100%);
+  border-bottom:1px solid rgba(255,255,255,.10);
+  color:#f5fbf7;
+  box-shadow:0 5px 18px rgba(13,45,43,.12);
+}
+.topbar .mobile-brand b{color:#f5fbf7;letter-spacing:-.35px}
+.topbar .brand-mark{background:rgba(222,248,230,.13);color:#a7e0b4;border:1px solid rgba(255,255,255,.08)}
+.topbar .page-kicker{color:rgba(232,246,237,.68)}
+.topbar .today-label{color:rgba(245,251,247,.88)}
+.topbar .profile-dot{background:#d7f0dc;color:#1b6041;box-shadow:0 0 0 4px rgba(255,255,255,.09)}
+@media(max-width:760px){
+  .topbar{height:66px;padding:0 17px}
+  .mobile-brand{gap:10px}
+  .mobile-brand .brand-mark{width:38px;height:38px;border-radius:13px}
+  .mobile-brand b{font-size:15px}
+  .top-actions{gap:12px}
+  .today-label{font-size:10px}
+}
+.content{animation:content-arrive .32s ease-out both}
+@keyframes content-arrive{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.stat-card,.quick-actions button,.panel,.customer-card,.utility-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+@media(hover:hover){
+  .stat-card:hover,.quick-actions button:hover,.customer-card:hover,.utility-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(31,67,47,.07);border-color:#d6e5d8}
+}
+.btn.primary{background:linear-gradient(135deg,#24794e,#176b45)}
+:root[data-theme="dark"] .topbar{background:linear-gradient(112deg,#102d30 0%,#183b3d 54%,#10292d 100%);border-bottom-color:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .topbar .mobile-brand b,:root[data-theme="dark"] .topbar .page-kicker,:root[data-theme="dark"] .topbar .today-label{color:#f0f8f2}
+:root[data-theme="dark"] .topbar .brand-mark{background:rgba(222,248,230,.13);color:#a7e0b4}
+:root[data-theme="dark"] .topbar .profile-dot{background:#d7f0dc;color:#1b6041}
