@@ -99,3 +99,10 @@
 .cloud-panel button:disabled{opacity:.5;cursor:not-allowed}
 :root[data-theme="dark"] .cloud-login-btn{border-color:#40564a;background:#21372c;color:#d9f0df}
 @media(max-width:760px){.cloud-login-btn{padding:7px 9px;font-size:9px;max-width:105px}.top-actions{gap:7px}}
+
+.public-share-screen{min-height:100vh;background:#f3f7f1;padding:22px 16px;color:#21382b}
+.public-share-header{max-width:560px;margin:0 auto 16px;display:flex;align-items:center;gap:10px;color:#277449;font-size:16px}
+.public-share-card{max-width:560px;margin:auto;background:#fff;border:1px solid #e3ebe2;border-radius:20px;padding:22px;box-shadow:0 12px 35px rgba(27,65,41,.07)}
+.public-share-card h1{font-size:25px;margin:5px 0}.public-balance{background:#edf6ed;border-radius:15px;padding:18px;margin:20px 0;display:grid;gap:5px}.public-balance small,.public-debt small{font-size:11px;color:#75867a}.public-balance strong{font-size:30px;color:#236b43}
+.public-share-card h3{font-size:14px;margin:20px 0 9px}.public-debt{border-bottom:1px solid #edf0ed;padding:12px 0;display:grid;gap:5px;font-size:12px}.public-debt strong{color:#267246}.public-qr{width:200px;height:200px;object-fit:contain;background:white;border:1px solid #e3ebe2;border-radius:12px;padding:8px}.public-readonly{text-align:center;color:#87958b;font-size:10px;margin-top:16px}
+:root[data-theme="dark"] .public-share-screen{background:#101b15;color:#e5eee7}:root[data-theme="dark"] .public-share-card{background:#18251d;border-color:#34483a}:root[data-theme="dark"] .public-balance{background:#20382a}
