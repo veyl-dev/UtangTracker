@@ -33,6 +33,39 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Configure Android system bars
+        run: |
+          mkdir -p android/app/src/main/java/ph/utangtracker/app
+          cat > android/app/src/main/java/ph/utangtracker/app/MainActivity.java <<'EOF'
+          package ph.utangtracker.app;
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.Window;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+            @Override public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              Window window = getWindow();
+              window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+              WindowCompat.setDecorFitsSystemWindows(window, true);
+              window.setStatusBarColor(Color.rgb(245, 247, 242));
+              window.setNavigationBarColor(Color.rgb(245, 247, 242));
+              window.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            }
+          }
+          EOF
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in [Path('android/app/src/main/res/values/styles.xml'), Path('android/app/src/main/res/values/themes.xml')]:
+              if p.exists():
+                  s=p.read_text()
+                  if 'windowOptOutEdgeToEdgeEnforcement' not in s:
+                      s=s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\\n    </style>')
+                      p.write_text(s)
+          PY
       - name: Build debug APK
         run: |
           cd android
