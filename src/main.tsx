@@ -14,8 +14,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 if (Capacitor.isNativePlatform()) {
   // Keep Android's system status bar visible and reserve its space above the app.
   void StatusBar.setOverlaysWebView({ overlay: false });
-  void StatusBar.setBackgroundColor({ color: '#f5f7f2' });
-  void StatusBar.setStyle({ style: Style.Light });
+  void StatusBar.setBackgroundColor({ color: '#173b3d' });
+  void StatusBar.setStyle({ style: Style.Dark });
   void StatusBar.show();
 }
 
