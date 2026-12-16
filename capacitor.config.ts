@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; const config: CapacitorConfig = { appId: 'ph.utangtracker.app', appName: 'UtangTracker', webDir: 'dist', bundledWebRuntime: false }; export default config;
