@@ -1,3 +1,4 @@
+import type * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { LayoutDashboard, Users, Plus, Wallet, MoreHorizontal, Search, ArrowUpRight, ArrowDownLeft, CircleAlert, Check, X, ChevronRight, ChevronLeft, Trash2, Pencil, Copy, Download, Upload, CalendarDays, Receipt, Sprout, UserRoundPlus, Banknote, ShieldCheck } from 'lucide-react';
 type Customer={id:string;name:string;nickname:string;phone:string;notes:string;photo:string;createdAt:string};
