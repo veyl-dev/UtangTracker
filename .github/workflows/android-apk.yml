@@ -66,6 +66,10 @@ jobs:
                       s=s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>' + chr(10) + '    </style>')
                       p.write_text(s)
           PY
+      - name: Set Android app version
+        run: |
+          sed -i 's/versionCode 1/versionCode 2/' android/app/build.gradle || true
+          sed -i 's/versionName "1.0"/versionName "2.0.0"/' android/app/build.gradle || true
       - name: Build debug APK
         run: |
           cd android
