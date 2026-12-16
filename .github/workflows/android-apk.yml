@@ -63,7 +63,7 @@ jobs:
               if p.exists():
                   s=p.read_text()
                   if 'windowOptOutEdgeToEdgeEnforcement' not in s:
-                      s=s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\\n    </style>')
+                      s=s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>' + chr(10) + '    </style>')
                       p.write_text(s)
           PY
       - name: Build debug APK
